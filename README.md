@@ -41,7 +41,7 @@
 ## Showcase
 
 <div align="center">
-  <img src="public/images/izanagi-social.jpg" alt="Izanagi Social Showcase — Local AI Chat, Agents & Omnichannel Automation by kyro dev yahya" width="100%" />
+  <img src="public/images/izanagi.webp" alt="Izanagi Social Showcase — Local AI Chat, Agents & Omnichannel Automation by kyro dev yahya" width="100%" />
   <p><sub>Shareable showcase graphic (also available directly inside <strong>Settings &rarr; General</strong> for one-click download and social media posts).</sub></p>
 </div>
 
