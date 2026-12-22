@@ -1,0 +1,14 @@
+name: Bug Report
+description: Report a reproducible bug in Izanagi.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: OS / RAM / GPU / Runtime
+      placeholder: Ubuntu 24.04 · 32 GB RAM · RTX 4070 · Ollama

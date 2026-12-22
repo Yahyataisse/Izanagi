@@ -1,0 +1,106 @@
+name: izanagi
+
+services:
+  app:
+    build: .
+    container_name: izanagi-app
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - IZANAGI_DATA_DIR=/data
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - BROWSER_SERVICE_URL=${BROWSER_SERVICE_URL:-http://browser:8091}
+      - VOICE_SERVICE_URL=${VOICE_SERVICE_URL:-http://voice:8092}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - izanagi_data:/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - sandbox
+    restart: unless-stopped
+
+  sandbox:
+    image: python:3.12-slim
+    container_name: izanagi-sandbox
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    volumes:
+      - izanagi_workspace:/workspace
+    # Security: NEVER mount /var/run/docker.sock and NEVER enable privileged mode
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    network_mode: "none"
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: izanagi-ollama
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    restart: unless-stopped
+    profiles: ["local-ollama"]
+
+  ollama-gpu:
+    image: ollama/ollama:latest
+    container_name: izanagi-ollama-gpu
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    profiles: ["gpu"]
+
+  browser:
+    build: ./services/browser
+    container_name: izanagi-browser
+    environment:
+      - PLAYWRIGHT_HEADLESS=true
+    shm_size: "1gb"
+    security_opt:
+      - no-new-privileges:true
+    profiles: ["browser", "full"]
+    restart: unless-stopped
+
+  voice:
+    build: ./services/voice
+    container_name: izanagi-voice
+    environment:
+      - WHISPER_MODEL=small
+      - PIPER_VOICES_DIR=/models/piper
+    volumes:
+      - voice_models:/models
+    profiles: ["voice", "full"]
+    restart: unless-stopped
+
+volumes:
+  izanagi_data:
+  izanagi_workspace:
+  ollama_models:
+  voice_models:

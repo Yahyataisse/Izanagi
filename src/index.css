@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --bg-canvas: #090d10;
+  --bg-surface: #10161b;
+  --bg-subtle: #172027;
+  --border-hairline: #1e2933;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+html[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+.dark body {
+  letter-spacing: 0.008em;
+}
+
+html[dir="rtl"] body {
+  letter-spacing: 0;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Markdown prose inside chat bubbles */
+.izanagi-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.izanagi-prose > *:first-child {
+  margin-top: 0;
+}
+
+.izanagi-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.izanagi-prose p {
+  margin: 0.6em 0;
+}
+
+.izanagi-prose ul,
+.izanagi-prose ol {
+  margin: 0.6em 0;
+  padding-inline-start: 1.35em;
+}
+
+.izanagi-prose ul {
+  list-style-type: disc;
+}
+
+.izanagi-prose ol {
+  list-style-type: decimal;
+}
+
+.izanagi-prose h1,
+.izanagi-prose h2,
+.izanagi-prose h3 {
+  font-weight: 600;
+  margin: 1em 0 0.45em;
+  text-wrap: balance;
+}
+
+.izanagi-prose h1 {
+  font-size: 1.25rem;
+}
+
+.izanagi-prose h2 {
+  font-size: 1.1rem;
+}
+
+.izanagi-prose h3 {
+  font-size: 1rem;
+}
+
+.izanagi-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.izanagi-prose th,
+.izanagi-prose td {
+  border: 1px solid var(--border-hairline);
+  padding: 0.45rem 0.65rem;
+  text-align: start;
+}
+
+.izanagi-prose th {
+  background-color: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.izanagi-prose blockquote {
+  margin: 0.75em 0;
+  padding: 0.6em 0.9em;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-subtle);
+  border-radius: 0.5rem;
+}
+
+.izanagi-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.izanagi-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.12em 0.35em;
+  border-radius: 0.35rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

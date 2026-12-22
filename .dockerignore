@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+.git
+.env
+.env.local
+__pycache__
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,12 @@
+.env
+.env.local
+data/
+models/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
